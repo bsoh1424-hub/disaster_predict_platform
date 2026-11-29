@@ -17,10 +17,24 @@ function getAuthHeader(): Record<string, string> {
   return token ? { Authorization: `Bearer ${token}` } : {};
 }
 
+// 인증 만료 시: 토큰을 지우고 만료 안내와 함께 로그인 페이지로 이동.
+// 이미 로그인 페이지에 있으면 아무것도 안 한다 (무한 이동 방지).
+// throwIfUnauthorized를 거치는 모든 인증 요청에 공통 적용된다.
+function redirectToLoginExpired(): void {
+  if (typeof window === 'undefined') return;
+  if (window.location.pathname.startsWith('/login')) return;
+  sessionStorage.removeItem('token');
+  const next = encodeURIComponent(window.location.pathname);
+  window.location.href = `/login?expired=1&next=${next}`;
+}
+
 // 인증 만료면 로그인 페이지로 보내기 위해 UNAUTHORIZED로 던진다.
 // 이 설정에서는 만료된 토큰도 403을 내므로 403까지 본다.
 function throwIfUnauthorized(res: Response): void {
-  if (res.status === 401 || res.status === 403) throw new Error('UNAUTHORIZED');
+  if (res.status === 401 || res.status === 403) {
+    redirectToLoginExpired();
+    throw new Error('UNAUTHORIZED');
+  }
 }
 
 export const api = {
@@ -64,7 +78,7 @@ export const api = {
       headers: { 'Content-Type': 'application/json', ...getAuthHeader() },
       body: JSON.stringify({ name, department }),
     });
-    if (res.status === 401) throw new Error('UNAUTHORIZED');
+    throwIfUnauthorized(res);
     if (!res.ok) throw new Error('내 정보 수정에 실패했습니다.');
     return res.json();
   },
@@ -76,7 +90,7 @@ export const api = {
       headers: { 'Content-Type': 'application/json', ...getAuthHeader() },
       body: JSON.stringify({ currentPassword, newPassword }),
     });
-    if (res.status === 401) throw new Error('UNAUTHORIZED');
+    throwIfUnauthorized(res);
     if (!res.ok) throw new Error('비밀번호 변경에 실패했습니다. 현재 비밀번호를 확인하세요.');
   },
 
@@ -86,7 +100,7 @@ export const api = {
       method: 'DELETE',
       headers: { ...getAuthHeader() },
     });
-    if (res.status === 401) throw new Error('UNAUTHORIZED');
+    throwIfUnauthorized(res);
     if (!res.ok) throw new Error('회원 탈퇴에 실패했습니다.');
   },
 
@@ -174,7 +188,7 @@ export const api = {
       headers: { 'Content-Type': 'application/json', ...getAuthHeader() },
       body: JSON.stringify({ query, stationCode }),
     });
-    if (res.status === 401) throw new Error('UNAUTHORIZED');
+    throwIfUnauthorized(res);
     if (!res.ok) throw new Error('방재 AI 답변 생성 실패');
     return res.json();
   },

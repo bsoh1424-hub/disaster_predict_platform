@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import Link from 'next/link';
 import AuthNav from '../components/AuthNav';
+import SessionExpiryCheck from '../components/SessionExpiryCheck';
 
 export const metadata: Metadata = {
   title: '해수면 이상 상승 폭풍해일 예측 관제 시스템',
@@ -75,6 +76,7 @@ export default function RootLayout({
           </div>
         </nav>
 
+        <SessionExpiryCheck />
         {/* 메인 콘텐츠 영역 */}
         <main className="container-fluid px-4 py-3 flex-grow-1">
           {children}

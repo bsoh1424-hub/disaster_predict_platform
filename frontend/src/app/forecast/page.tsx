@@ -73,8 +73,7 @@ function ForecastContent() {
       setForecast(data);
     } catch (err: unknown) {
       if (err instanceof Error && err.message === 'UNAUTHORIZED') {
-        sessionStorage.removeItem('token');
-        window.location.href = `/login?next=${encodeURIComponent(window.location.pathname)}`;
+        // api.ts에서 이미 토큰을 지우고 로그인 페이지로 이동했음
         return;
       }
       alert('실시간 재계산 중 오류가 발생했습니다: ' + (err instanceof Error ? err.message : String(err)));
@@ -95,8 +94,7 @@ function ForecastContent() {
       setForecast(data);
     } catch (err: unknown) {
       if (err instanceof Error && err.message === 'UNAUTHORIZED') {
-        sessionStorage.removeItem('token');
-        window.location.href = `/login?next=${encodeURIComponent(window.location.pathname)}`;
+        // api.ts에서 이미 토큰을 지우고 로그인 페이지로 이동했음
         return;
       }
       alert('전체 재계산 중 오류가 발생했습니다: ' + (err instanceof Error ? err.message : String(err)));

@@ -10,6 +10,7 @@ function LoginContent() {
   const searchParams = useSearchParams();
   const rawNext = searchParams.get('next');
   const next = rawNext && rawNext.startsWith('/') ? rawNext : '/';
+  const expired = searchParams.get('expired') === '1';
 
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -40,6 +41,9 @@ function LoginContent() {
           <p className="text-muted small mb-4">
             방재 RAG AI를 이용하려면 로그인이 필요합니다.
           </p>
+          {expired && (
+            <div className="alert alert-warning py-2 px-3 small">세션이 만료돼 다시 로그인해주세요.</div>
+          )}
           {error && (
             <div className="alert alert-danger py-2 px-3 small">{error}</div>
           )}
