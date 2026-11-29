@@ -21,7 +21,7 @@ export default function RagPage() {
   ]);
 
   useEffect(() => {
-    if (!localStorage.getItem('token')) {
+    if (!sessionStorage.getItem('token')) {
       router.push('/login?next=/rag');
       return;
     }
@@ -39,7 +39,7 @@ export default function RagPage() {
   const handleSend = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!query.trim() || loading) return;
-    if (!localStorage.getItem('token')) {
+    if (!sessionStorage.getItem('token')) {
       router.push('/login?next=/rag');
       return;
     }
@@ -62,7 +62,7 @@ export default function RagPage() {
       ]);
     } catch (err) {
       if (err instanceof Error && err.message === 'UNAUTHORIZED') {
-        router.push('/login?next=/rag');
+        // api.ts에서 이미 토큰을 지우고 로그인 페이지로 이동했음
         return;
       }
       setMessages((prev) => [

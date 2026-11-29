@@ -38,8 +38,6 @@ export default function MyPage() {
     load();
   }, [router]);
 
-  const goLogin = () => router.push('/login?next=/mypage');
-
   const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || saving) return;
@@ -51,7 +49,7 @@ export default function MyPage() {
       setUser(updated);
       setMessage('내 정보를 저장했습니다.');
     } catch (err) {
-      if (err instanceof Error && err.message === 'UNAUTHORIZED') return goLogin();
+      if (err instanceof Error && err.message === 'UNAUTHORIZED') return; // api.ts에서 이미 로그인 페이지로 이동
       setError('내 정보 저장에 실패했습니다.');
     } finally {
       setSaving(false);
@@ -79,7 +77,7 @@ export default function MyPage() {
       setNewPasswordConfirm('');
       setMessage('비밀번호를 변경했습니다.');
     } catch (err) {
-      if (err instanceof Error && err.message === 'UNAUTHORIZED') return goLogin();
+      if (err instanceof Error && err.message === 'UNAUTHORIZED') return; // api.ts에서 이미 로그인 페이지로 이동
       setError('비밀번호 변경에 실패했습니다. 현재 비밀번호를 확인하세요.');
     } finally {
       setChangingPw(false);
@@ -91,7 +89,7 @@ export default function MyPage() {
     try {
       await api.deleteAccount();
     } catch (err) {
-      if (err instanceof Error && err.message === 'UNAUTHORIZED') return goLogin();
+      if (err instanceof Error && err.message === 'UNAUTHORIZED') return; // api.ts에서 이미 로그인 페이지로 이동
       setError('회원 탈퇴에 실패했습니다.');
       return;
     }

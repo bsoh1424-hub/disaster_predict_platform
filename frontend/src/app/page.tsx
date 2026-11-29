@@ -44,8 +44,7 @@ export default function HomePage() {
       }
     } catch (e) {
       if (e instanceof Error && e.message === 'UNAUTHORIZED') {
-        sessionStorage.removeItem('token');
-        window.location.href = `/login?next=${encodeURIComponent(window.location.pathname)}`;
+        // api.ts에서 이미 토큰을 지우고 로그인 페이지로 이동했음
         return;
       }
       console.error(e);
@@ -63,8 +62,7 @@ export default function HomePage() {
       alert('최신 데이터 가져오기를 시작했습니다. 1~2분 뒤 새로고침하면 반영됩니다.');
     } catch (e) {
       if (e instanceof Error && e.message === 'UNAUTHORIZED') {
-        sessionStorage.removeItem('token');
-        window.location.href = `/login?next=${encodeURIComponent(window.location.pathname)}`;
+        // api.ts에서 이미 토큰을 지우고 로그인 페이지로 이동했음
         return;
       }
       console.error(e);
