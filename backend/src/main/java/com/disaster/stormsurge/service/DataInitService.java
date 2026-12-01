@@ -7,7 +7,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -52,7 +51,6 @@ public class DataInitService implements CommandLineRunner {
     }
 
     @Override
-    @Transactional
     public void run(String... args) {
         log.info("Initializing Storm Surge Platform default dataset...");
 
